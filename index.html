@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#b28a45">
+  <meta name="description" content="MERCY HAIR SHOP Manager - sales, expenses, stock and reports.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>MERCY HAIR SHOP MANAGER</title>
+  <style>
+    :root{--gold:#b28a45;--gold2:#e8d6ad;--ink:#28251f;--muted:#77736b;--bg:#f7f6f2;--card:#fff;--line:#ece8df;--green:#218653;--red:#c34848}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#fff;border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e9d7ae,#a77d36);display:grid;place-items:center;color:white;font-weight:900;font-size:20px}.brand h1{font-size:15px;letter-spacing:.5px;margin:0}.brand small{color:var(--muted);font-size:11px}
+    .top-actions{display:flex;gap:8px}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:650;background:var(--gold);color:white}.btn.secondary{background:#f1eadb;color:#6f5426}.btn.dark{background:#302c25}.btn.danger{background:#fbe9e9;color:#a12d2d}.btn.small{padding:8px 10px;font-size:13px}
+    main{max-width:1120px;margin:0 auto;padding:20px 16px 90px}.nav{display:flex;gap:8px;overflow:auto;padding:0 0 14px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#625d53;padding:10px 14px;border-radius:999px;font-weight:650}.nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 20px #29210a08}.metric small{color:var(--muted);font-weight:600}.metric strong{display:block;font-size:clamp(20px,3vw,27px);margin-top:7px}.metric em{font-style:normal;color:var(--muted);font-size:12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h2{font-size:18px;margin:0}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#615c52;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid #ddd7ca;border-radius:10px;padding:12px;background:#fff;color:var(--ink);min-width:0}.field textarea{min-height:72px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700}.empty{text-align:center;color:var(--muted);padding:24px}.positive{color:var(--green)}.negative{color:var(--red)}.pill{font-size:11px;padding:4px 8px;border-radius:999px;background:#f2eee5;color:#70572d}.muted{color:var(--muted)}.hidden{display:none!important}.chartbox{height:230px;position:relative}.chartbox canvas{width:100%;height:100%}.notice{background:#fbf5e8;border:1px solid #ead8b3;color:#6d5426;padding:12px;border-radius:12px;font-size:13px}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f8f5ed,#eee3cc)}.login-card{max-width:390px;width:100%;background:white;padding:28px;border-radius:22px;box-shadow:0 18px 55px #4a381b20}.login-card h2{margin:0 0 5px}.login-card p{color:var(--muted);margin:0 0 20px}.login-card .field{margin:14px 0}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.top{padding:12px}.top-actions .btn{padding:9px 10px;font-size:12px}main{padding:14px 12px 85px}.card{padding:14px}}
+    @media(max-width:390px){.brand h1{font-size:12px}.logo{width:36px;height:36px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <section id="lockScreen" class="login hidden">
+    <div class="login-card">
+      <div class="brand"><div class="logo">M</div><div><h1>MERCY HAIR SHOP</h1><small>MANAGER</small></div></div>
+      <h2 id="lockTitle" style="margin-top:24px">Create your PIN</h2>
+      <p id="lockText">Choose a 4–8 digit PIN to protect your business records on this phone.</p>
+      <div class="field"><label id="pinLabel">PIN</label><input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter 4–8 digits"></div>
+      <button class="btn" id="unlockBtn" style="width:100%">Continue</button>
+      <div id="pinError" class="negative" style="margin-top:10px;font-size:13px"></div>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <header class="top">
+      <div class="brand"><div class="logo">M</div><div><h1>MERCY HAIR SHOP</h1><small id="subTitle">BUSINESS MANAGER</small></div></div>
+      <div class="top-actions"><button class="btn secondary small" id="langBtn">Kiswahili</button><button class="btn small" id="backupTop">Backup</button></div>
+    </header>
+    <main>
+      <nav class="nav" id="nav">
+        <button data-page="dashboard" class="active" data-en="Dashboard" data-sw="Dashibodi">Dashboard</button>
+        <button data-page="sales" data-en="Sales" data-sw="Mauzo">Sales</button>
+        <button data-page="expenses" data-en="Expenses" data-sw="Matumizi">Expenses</button>
+        <button data-page="inventory" data-en="Inventory" data-sw="Stoo">Inventory</button>
+        <button data-page="reports" data-en="Reports" data-sw="Ripoti">Reports</button>
+        <button data-page="settings" data-en="Settings" data-sw="Mipangilio">Settings</button>
+      </nav>
+
+      <section id="page-dashboard" class="page">
+        <div class="section-head"><div><h2 data-en="Business overview" data-sw="Muhtasari wa biashara">Business overview</h2><div class="muted" id="todayLabel"></div></div><button class="btn small" data-action="quick-sale" data-en="+ Add sale" data-sw="+ Ongeza mauzo">+ Add sale</button></div>
+        <div class="grid">
+          <div class="card metric"><small data-en="Today's sales" data-sw="Mauzo ya leo">Today's sales</small><strong id="todaySales">TZS 0</strong><em data-en="Money received from sales" data-sw="Fedha zilizopatikana kwa mauzo">Money received from sales</em></div>
+          <div class="card metric"><small data-en="Today's expenses" data-sw="Matumizi ya leo">Today's expenses</small><strong id="todayExpenses">TZS 0</strong><em data-en="Business costs recorded" data-sw="Gharama za biashara">Business costs recorded</em></div>
+          <div class="card metric"><small data-en="Today's profit" data-sw="Faida ya leo">Today's profit</small><strong id="todayProfit">TZS 0</strong><em data-en="Sales minus expenses" data-sw="Mauzo ukitoa matumizi">Sales minus expenses</em></div>
+          <div class="card metric"><small data-en="This month's profit" data-sw="Faida ya mwezi huu">This month's profit</small><strong id="monthProfit">TZS 0</strong><em data-en="Month to date" data-sw="Mwezi hadi leo">Month to date</em></div>
+        </div>
+        <div class="section-head"><h2 data-en="Sales & expenses trend" data-sw="Mwenendo wa mauzo na matumizi">Sales & expenses trend</h2><span class="pill" data-en="Last 7 days" data-sw="Siku 7 zilizopita">Last 7 days</span></div>
+        <div class="card chartbox"><canvas id="dashChart"></canvas></div>
+        <div class="section-head"><h2 data-en="Recent activity" data-sw="Shughuli za hivi karibuni">Recent activity</h2></div>
+        <div class="card table-wrap"><table><thead><tr><th data-en="Date" data-sw="Tarehe">Date</th><th data-en="Type" data-sw="Aina">Type</th><th data-en="Description" data-sw="Maelezo">Description</th><th data-en="Amount" data-sw="Kiasi">Amount</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </section>
+
+      <section id="page-sales" class="page hidden">
+        <div class="section-head"><h2 data-en="Record a sale" data-sw="Rekodi mauzo">Record a sale</h2></div>
+        <div class="card">
+          <form id="saleForm" class="form-grid">
+            <div class="field"><label data-en="Sale type" data-sw="Aina ya mauzo">Sale type</label><select id="saleType"><option value="product">Product</option><option value="service">Service</option></select></div>
+            <div class="field"><label data-en="Product / service" data-sw="Bidhaa / huduma">Product / service</label><select id="saleItem"></select></div>
+            <div class="field"><label data-en="Quantity" data-sw="Idadi">Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1" required></div>
+            <div class="field"><label data-en="Unit price (TZS)" data-sw="Bei kwa moja (TZS)">Unit price (TZS)</label><input id="salePrice" type="number" min="0" step="1" required></div>
+            <div class="field"><label data-en="Payment method" data-sw="Njia ya malipo">Payment method</label><select id="salePayment"><option>Cash</option><option>Mobile Money</option><option>Bank</option><option>Other</option></select></div>
+            <div class="field"><label data-en="Date" data-sw="Tarehe">Date</label><input id="saleDate" type="date" required></div>
+            <div class="field full"><label data-en="Note (optional)" data-sw="Maelezo (si lazima)">Note (optional)</label><input id="saleNote" maxlength="120"></div>
+            <div class="field full"><div><strong data-en="Total:" data-sw="Jumla:">Total:</strong> <span id="saleTotal">TZS 0</span></div><button class="btn" type="submit" data-en="Save sale" data-sw="Hifadhi mauzo">Save sale</button></div>
+          </form>
+        </div>
+        <div class="section-head"><h2 data-en="Sales history" data-sw="Historia ya mauzo">Sales history</h2></div>
+        <div class="card table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Payment</th><th>Total</th><th></th></tr></thead><tbody id="salesRows"></tbody></table></div>
+      </section>
+
+      <section id="page-expenses" class="page hidden">
+        <div class="section-head"><h2 data-en="Record an expense" data-sw="Rekodi matumizi">Record an expense</h2></div>
+        <div class="card"><form id="expenseForm" class="form-grid">
+          <div class="field"><label data-en="Description" data-sw="Maelezo">Description</label><input id="expenseName" required maxlength="100" placeholder="e.g. Shop rent"></div>
+          <div class="field"><label data-en="Category" data-sw="Kundi">Category</label><select id="expenseCategory"><option>Rent</option><option>Stock purchase</option><option>Salary</option><option>Transport</option><option>Utilities</option><option>Supplies</option><option>Other</option></select></div>
+          <div class="field"><label data-en="Amount (TZS)" data-sw="Kiasi (TZS)">Amount (TZS)</label><input id="expenseAmount" type="number" min="1" step="1" required></div>
+          <div class="field"><label data-en="Date" data-sw="Tarehe">Date</label><input id="expenseDate" type="date" required></div>
+          <div class="field full"><button class="btn" type="submit" data-en="Save expense" data-sw="Hifadhi matumizi">Save expense</button></div>
+        </form></div>
+        <div class="section-head"><h2 data-en="Expense history" data-sw="Historia ya matumizi">Expense history</h2></div>
+        <div class="card table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+      </section>
+
+      <section id="page-inventory" class="page hidden">
+        <div class="section-head"><h2 data-en="Add product to stock" data-sw="Ongeza bidhaa stoo">Add product to stock</h2></div>
+        <div class="card"><form id="productForm" class="form-grid">
+          <div class="field"><label data-en="Product name" data-sw="Jina la bidhaa">Product name</label><input id="productName" required maxlength="80"></div>
+          <div class="field"><label data-en="Selling price (TZS)" data-sw="Bei ya kuuza (TZS)">Selling price (TZS)</label><input id="productPrice" type="number" min="0" required></div>
+          <div class="field"><label data-en="Quantity in stock" data-sw="Idadi iliyopo">Quantity in stock</label><input id="productQty" type="number" min="0" step="1" required></div>
+          <div class="field"><label data-en="Low-stock alert at" data-sw="Tahadhari bidhaa zikibaki">Low-stock alert at</label><input id="productLow" type="number" min="0" step="1" value="3"></div>
+          <div class="field full"><button class="btn" type="submit" data-en="Save product" data-sw="Hifadhi bidhaa">Save product</button></div>
+        </form></div>
+        <div class="section-head"><h2 data-en="Products in stock" data-sw="Bidhaa stoo">Products in stock</h2></div>
+        <div class="card table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>In stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+        <div class="notice" style="margin-top:12px" data-en="When you record a product sale, its stock quantity is reduced automatically. Record stock purchases in Expenses and update the quantity here." data-sw="Unaporekodi mauzo ya bidhaa, idadi ya stoo hupungua moja kwa moja. Rekodi manunuzi kwenye Matumizi kisha sasisha idadi hapa.">When you record a product sale, its stock quantity is reduced automatically. Record stock purchases in Expenses and update the quantity here.</div>
+      </section>
+
+      <section id="page-reports" class="page hidden">
+        <div class="section-head"><h2 data-en="Business reports" data-sw="Ripoti za biashara">Business reports</h2><select id="reportPeriod" style="border:1px solid #ddd7ca;border-radius:10px;padding:9px"><option value="day">Today</option><option value="week">This week</option><option value="month" selected>This month</option></select></div>
+        <div class="grid">
+          <div class="card metric"><small data-en="Sales" data-sw="Mauzo">Sales</small><strong id="rSales">TZS 0</strong></div>
+          <div class="card metric"><small data-en="Expenses" data-sw="Matumizi">Expenses</small><strong id="rExpenses">TZS 0</strong></div>
+          <div class="card metric"><small data-en="Profit" data-sw="Faida">Profit</small><strong id="rProfit">TZS 0</strong></div>
+          <div class="card metric"><small data-en="Number of sales" data-sw="Idadi ya mauzo">Number of sales</small><strong id="rCount">0</strong></div>
+        </div>
+        <div class="section-head"><h2 data-en="Sales compared with expenses" data-sw="Mauzo kulinganisha na matumizi">Sales compared with expenses</h2></div>
+        <div class="card chartbox"><canvas id="reportChart"></canvas></div>
+        <div class="section-head"><h2 data-en="Important note" data-sw="Muhimu">Important note</h2></div>
+        <div class="notice" data-en="Profit shown here means recorded sales minus recorded expenses. It does not automatically include the cost of products sold unless you record stock purchases/other costs as expenses." data-sw="Faida inayoonyeshwa ni mauzo yaliyorekodiwa ukitoa matumizi yaliyorekodiwa. Gharama ya bidhaa zilizouzwa haikatwi moja kwa moja isipokuwa urekodi gharama hizo kwenye Matumizi.">Profit shown here means recorded sales minus recorded expenses. It does not automatically include the cost of products sold unless you record stock purchases/other costs as expenses.</div>
+      </section>
+
+      <section id="page-settings" class="page hidden">
+        <div class="section-head"><h2 data-en="Settings & backup" data-sw="Mipangilio na nakala">Settings & backup</h2></div>
+        <div class="card">
+          <h3 data-en="Backup your business data" data-sw="Hifadhi nakala ya taarifa">Backup your business data</h3>
+          <p class="muted" data-en="Export a JSON backup file and keep it somewhere safe. Restore it on this phone or another phone." data-sw="Pakua faili la nakala ya JSON na ulihifadhi sehemu salama. Unaweza kurejesha taarifa kwenye simu hii au simu nyingine.">Export a JSON backup file and keep it somewhere safe. Restore it on this phone or another phone.</p>
+          <div class="actions"><button class="btn" id="exportBtn" data-en="Download backup" data-sw="Pakua nakala">Download backup</button><label class="btn secondary" for="restoreFile" data-en="Restore backup" data-sw="Rejesha nakala">Restore backup</label><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 data-en="Security" data-sw="Usalama">Security</h3><p class="muted" data-en="Change your 4–8 digit PIN. Your records are stored in this browser on this phone." data-sw="Badilisha PIN yako ya tarakimu 4–8. Taarifa zako huhifadhiwa kwenye kivinjari cha simu hii.">Change your 4–8 digit PIN. Your records are stored in this browser on this phone.</p>
+          <div class="form-grid"><div class="field"><label data-en="New PIN" data-sw="PIN mpya">New PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="8"></div><div class="field"><label data-en="Confirm PIN" data-sw="Thibitisha PIN">Confirm PIN</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="8"></div></div>
+          <div class="actions"><button class="btn secondary" id="changePinBtn" data-en="Change PIN" data-sw="Badilisha PIN">Change PIN</button><button class="btn danger" id="lockNow" data-en="Lock app now" data-sw="Funga programu sasa">Lock app now</button></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3 data-en="Language" data-sw="Lugha">Language</h3><p class="muted" data-en="Switch between English and Kiswahili." data-sw="Badilisha kati ya Kiingereza na Kiswahili.">Switch between English and Kiswahili.</p><button class="btn secondary" id="langSetting">Change language / Badilisha lugha</button></div>
+        <p class="footer">MERCY HAIR SHOP MANAGER · Offline-first PWA</p>
+      </section>
+    </main>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const KEY='mercyHairShopDataV1', PINKEY='mercyHairShopPinV1', LANGKEY='mercyHairShopLang';
+  const $=id=>document.getElementById(id);
+  const localDate=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+  const today=()=>localDate(new Date());
+  const blank=()=>({products:[],sales:[],expenses:[],createdAt:new Date().toISOString()});
+  let db=loadData(), lang=localStorage.getItem(LANGKEY)||'en', currentPage='dashboard';
+
+  function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+  function money(n){return 'TZS '+Number(n||0).toLocaleString('en-TZ',{maximumFractionDigits:0})}
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function dateLabel(d){return new Date(d+'T00:00:00').toLocaleDateString()}
+  function sum(list){return list.reduce((a,x)=>a+Number(x.total??x.amount??0),0)}
+  function salesOn(d){return db.sales.filter(x=>x.date===d)}
+  function expensesOn(d){return db.expenses.filter(x=>x.date===d)}
+  function range(period){
+    const now=new Date();let start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    if(period==='week'){const day=(start.getDay()+6)%7;start.setDate(start.getDate()-day)}
+    if(period==='month')start=new Date(now.getFullYear(),now.getMonth(),1);
+    return localDate(start);
+  }
+  function inPeriod(x,p){return x.date>=range(p)&&x.date<=today()}
+  function periodData(p){const s=db.sales.filter(x=>inPeriod(x,p)),e=db.expenses.filter(x=>inPeriod(x,p));return {s,e,sv:sum(s),ev:sum(e)}}
+  function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en});$('langBtn').textContent=lang==='en'?'Kiswahili':'English';localStorage.setItem(LANGKEY,lang)}
+  function toggleLang(){lang=lang==='en'?'sw':'en';setLang();renderAll()}
+  function showPage(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderAll()}
+  function renderAll(){renderDashboard();renderSales();renderExpenses();renderProducts();renderReports();updateSaleOptions()}
+  function renderDashboard(){
+    const d=today(),s=sum(salesOn(d)),e=sum(expensesOn(d));$('todaySales').textContent=money(s);$('todayExpenses').textContent=money(e);$('todayProfit').textContent=money(s-e);
+    $('monthProfit').textContent=money(periodData('month').sv-periodData('month').ev);$('todayLabel').textContent=dateLabel(d);
+    const rows=[...db.sales.map(x=>({...x,kind:'Sale',desc:x.item})),...db.expenses.map(x=>({...x,kind:'Expense',desc:x.name,amount:x.amount}))].sort((a,b)=>(b.created||b.date).localeCompare(a.created||a.date)).slice(0,8);
+    $('recentRows').innerHTML=rows.length?rows.map(x=>`<tr><td>${esc(dateLabel(x.date))}</td><td><span class="pill">${x.kind}</span></td><td>${esc(x.desc)}</td><td>${money(x.total??x.amount)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No records yet.</td></tr>';
+    drawChart($('dashChart'),7);
+  }
+  function updateSaleOptions(){
+    const type=$('saleType').value,sel=$('saleItem'),items=type==='product'?db.products:[];const old=sel.value;
+    sel.innerHTML=type==='product'?items.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${p.qty} in stock)</option>`).join(''):'<option value="service">Custom service</option>';
+    if(type==='product'&&!items.length)sel.innerHTML='<option value="">Add a product in Inventory first</option>';
+    if(type==='product'&&items.some(p=>p.id===old))sel.value=old;
+    const p=db.products.find(x=>x.id===sel.value);$('salePrice').value=type==='product'?(p?.price??0):($('salePrice').value||0);calcSale();
+  }
+  function calcSale(){$('saleTotal').textContent=money(Number($('saleQty').value||0)*Number($('salePrice').value||0))}
+  function renderSales(){
+    $('salesRows').innerHTML=db.sales.slice().sort((a,b)=>b.created.localeCompare(a.created)).map(x=>`<tr><td>${esc(dateLabel(x.date))}</td><td>${esc(x.item)} <span class="pill">${esc(x.type)}</span></td><td>${x.qty}</td><td>${esc(x.payment)}</td><td>${money(x.total)}</td><td><button class="btn danger small" data-delete-sale="${x.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No sales recorded.</td></tr>';
+  }
+  function renderExpenses(){
+    $('expenseRows').innerHTML=db.expenses.slice().sort((a,b)=>b.created.localeCompare(a.created)).map(x=>`<tr><td>${esc(dateLabel(x.date))}</td><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-delete-expense="${x.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>';
+  }
+  function renderProducts(){
+    $('productRows').innerHTML=db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p.price)}</td><td>${p.qty}</td><td>${p.qty<=p.low?'<span class="negative">Low stock</span>':'<span class="positive">In stock</span>'}</td><td><button class="btn secondary small" data-edit-product="${p.id}">Edit</button> <button class="btn danger small" data-delete-product="${p.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No products added yet.</td></tr>';
+  }
+  function renderReports(){
+    const p=$('reportPeriod').value||'month',v=periodData(p);$('rSales').textContent=money(v.sv);$('rExpenses').textContent=money(v.ev);$('rProfit').textContent=money(v.sv-v.ev);$('rCount').textContent=v.s.length;drawChart($('reportChart'),p==='day'?1:p==='week'?7:30);
+  }
+  function drawChart(canvas,days){
+    if(!canvas)return;const rect=canvas.getBoundingClientRect(),w=Math.max(280,rect.width),h=230,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+    const labels=[],sv=[],ev=[];for(let i=days-1;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const key=localDate(dt);labels.push(days<=7?dt.toLocaleDateString(undefined,{weekday:'short'}):dt.getDate().toString());sv.push(sum(salesOn(key)));ev.push(sum(expensesOn(key)))}
+    const max=Math.max(1,...sv,...ev),left=38,right=10,top=14,bottom=32,chartH=h-top-bottom,chartW=w-left-right;
+    c.strokeStyle='#eee9df';c.fillStyle='#77736b';c.font='10px system-ui';for(let j=0;j<4;j++){let y=top+chartH*j/3;c.beginPath();c.moveTo(left,y);c.lineTo(w-right,y);c.stroke()}
+    const step=chartW/days,bw=Math.max(3,Math.min(14,step*.28));
+    for(let i=0;i<days;i++){let x=left+i*step+step/2;let hs=sv[i]/max*(chartH-8),he=ev[i]/max*(chartH-8);c.fillStyle='#b28a45';c.fillRect(x-bw-1,top+chartH-hs,bw,hs);c.fillStyle='#a9a39a';c.fillRect(x+1,top+chartH-he,bw,he);if(days<=7||i%5===0||i===days-1){c.fillStyle='#77736b';c.textAlign='center';c.fillText(labels[i],x,h-10)}}
+    c.textAlign='left';c.fillStyle='#b28a45';c.fillRect(left,3,8,8);c.fillStyle='#77736b';c.fillText('Sales',left+12,11);c.fillStyle='#a9a39a';c.fillRect(left+58,3,8,8);c.fillStyle='#77736b';c.fillText('Expenses',left+70,11);
+  }
+  $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('[data-action="quick-sale"]');if(q)showPage('sales');
+    const ds=e.target.closest('[data-delete-sale]');if(ds){const x=db.sales.find(s=>s.id===ds.dataset.deleteSale);if(x&&confirm('Delete this sale? Stock will be returned.')){if(x.type==='product'){const p=db.products.find(p=>p.id===x.productId);if(p)p.qty+=x.qty}db.sales=db.sales.filter(s=>s.id!==x.id);save()}}
+    const de=e.target.closest('[data-delete-expense]');if(de&&confirm('Delete this expense?')){db.expenses=db.expenses.filter(x=>x.id!==de.dataset.deleteExpense);save()}
+    const ep=e.target.closest('[data-edit-product]');if(ep){const p=db.products.find(x=>x.id===ep.dataset.editProduct);if(p){const name=prompt('Product name',p.name);if(name===null)return;const price=prompt('Selling price (TZS)',p.price);if(price===null)return;const qty=prompt('Current stock quantity',p.qty);if(qty===null)return;const low=prompt('Low stock alert at',p.low);if(low===null)return;if(!name.trim()||![price,qty,low].every(v=>Number.isFinite(Number(v))&&Number(v)>=0)){alert('Please enter valid values.');return}Object.assign(p,{name:name.trim(),price:+price,qty:+qty,low:+low});save()}}
+    const dp=e.target.closest('[data-delete-product]');if(dp&&confirm('Delete this product? Existing sales history will remain.')){db.products=db.products.filter(x=>x.id!==dp.dataset.deleteProduct);save()}
+  });
+  $('saleType').addEventListener('change',updateSaleOptions);$('saleItem').addEventListener('change',()=>{const p=db.products.find(x=>x.id===$('saleItem').value);if(p)$('salePrice').value=p.price;calcSale()});['saleQty','salePrice'].forEach(id=>$(id).addEventListener('input',calcSale));
+  $('saleForm').addEventListener('submit',e=>{e.preventDefault();const type=$('saleType').value,product=db.products.find(p=>p.id===$('saleItem').value),qty=Number($('saleQty').value),price=Number($('salePrice').value);if(!Number.isInteger(qty)||qty<1||price<0){alert('Enter a valid quantity and price.');return}if(type==='product'&&(!product||product.qty<qty)){alert('Not enough stock. Check your inventory.');return}const item=type==='product'?product.name:prompt('Enter service name (e.g. Braiding):');if(!item||!item.trim())return;if(type==='product')product.qty-=qty;db.sales.push({id:crypto.randomUUID(),type,productId:product?.id||null,item:item.trim(),qty,price,total:qty*price,payment:$('salePayment').value,date:$('saleDate').value,note:$('saleNote').value,created:new Date().toISOString()});save();$('saleQty').value=1;$('saleNote').value='';alert('Sale saved successfully.')});
+  $('expenseForm').addEventListener('submit',e=>{e.preventDefault();db.expenses.push({id:crypto.randomUUID(),name:$('expenseName').value.trim(),category:$('expenseCategory').value,amount:Number($('expenseAmount').value),date:$('expenseDate').value,created:new Date().toISOString()});save();$('expenseForm').reset();$('expenseDate').value=today();alert('Expense saved successfully.')});
+  $('productForm').addEventListener('submit',e=>{e.preventDefault();db.products.push({id:crypto.randomUUID(),name:$('productName').value.trim(),price:Number($('productPrice').value),qty:Number($('productQty').value),low:Number($('productLow').value)});save();$('productForm').reset();$('productLow').value=3;alert('Product added to inventory.')});
+  $('reportPeriod').addEventListener('change',renderReports);
+  function exportBackup(){const payload={app:'MERCY HAIR SHOP MANAGER',version:1,exportedAt:new Date().toISOString(),data:db};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mercy-hair-shop-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+  $('exportBtn').addEventListener('click',exportBackup);$('backupTop').addEventListener('click',exportBackup);
+  $('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text()),d=parsed.data||parsed;if(!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw new Error('Invalid backup format');if(confirm('Restore this backup? Current records on this phone will be replaced.')){db=d;save();alert('Backup restored successfully.')}}catch(err){alert('Could not restore this file. Please choose a valid MERCY backup.')}e.target.value=''});
+  $('langBtn').addEventListener('click',toggleLang);$('langSetting').addEventListener('click',toggleLang);
+  $('changePinBtn').addEventListener('click',async()=>{const a=$('newPin').value,b=$('confirmPin').value;if(!/^\d{4,8}$/.test(a)||a!==b){alert('PINs must match and contain 4–8 digits.');return}localStorage.setItem(PINKEY,await hashPin(a));$('newPin').value='';$('confirmPin').value='';alert('PIN changed.')});
+  $('lockNow').addEventListener('click',()=>lockApp());
+  async function hashPin(pin){const bytes=new TextEncoder().encode(pin);const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+  function lockApp(){ $('app').classList.add('hidden');$('lockScreen').classList.remove('hidden');$('pinInput').value='';$('lockTitle').textContent='Enter your PIN';$('lockText').textContent='Enter your PIN to open your business manager.';$('unlockBtn').textContent='Unlock';}
+  $('unlockBtn').addEventListener('click',async()=>{const pin=$('pinInput').value;if(!/^\d{4,8}$/.test(pin)){$('pinError').textContent='Enter a 4–8 digit PIN.';return}const stored=localStorage.getItem(PINKEY);if(!stored){localStorage.setItem(PINKEY,await hashPin(pin));openApp()}else if(await hashPin(pin)===stored){$('pinError').textContent='';openApp()}else{$('pinError').textContent='Incorrect PIN. Try again.'}});
+  function openApp(){$('lockScreen').classList.add('hidden');$('app').classList.remove('hidden');$('pinInput').value='';renderAll()}
+  function init(){
+    $('saleDate').value=today();$('expenseDate').value=today();setLang();
+    if(!localStorage.getItem(PINKEY)){$('lockTitle').textContent='Create your PIN';$('lockText').textContent='Choose a 4–8 digit PIN to protect your business records on this phone.';$('unlockBtn').textContent='Continue';$('lockScreen').classList.remove('hidden')}else{$('lockTitle').textContent='Enter your PIN';$('lockText').textContent='Enter your PIN to open your business manager.';$('unlockBtn').textContent='Unlock';$('lockScreen').classList.remove('hidden')}
+    updateSaleOptions();renderAll();
+  }
+  if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed',err)))}
+  window.addEventListener('resize',()=>{if(currentPage==='dashboard')drawChart($('dashChart'),7);if(currentPage==='reports')renderReports()});
+  init();
+})();
+</script>
+</body>
+</html>
